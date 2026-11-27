@@ -6,6 +6,7 @@ let poseLandmarker;
 let memorycanv = new OffscreenCanvas(100,100);
 let mult;
 let result = new Object();
+let outputed = false;
 function clicked(){
     GetDecodedVideo(kaiseki);
 }
@@ -25,7 +26,7 @@ async function kaiseki(){
     try{
         memorycanv.width = video.videoWidth;
         memorycanv.height = video.videoHeight;
-        mult = window.innerWidth / video.videoWidth;
+        mult = Math.min((window.innerWidth - 15) / video.videoWidth,(window.innerHeight - $("canv").getBoundingClientRect().y - 15) / video.videoHeight);
         $("canv").setAttribute("width",video.videoWidth * mult);
         $("canv").setAttribute("height",video.videoHeight * mult);
 
@@ -39,7 +40,7 @@ async function kaiseki(){
         });
         //再生
         video.currentTime = 0;
-        await video.play();
+        if(video.paused == true)await video.play();
         requestAnimationFrame(record);
     }
     catch(er){
@@ -48,22 +49,26 @@ async function kaiseki(){
 }
 
 function record(){
-    if(video.paused == true)video.play();
-    //メモリーキャンバスに描画して処理実行
-    const mctx = memorycanv.getContext("2d");
-    mctx.drawImage(video,0,0);
+    if(!video.paused){
+        //メモリーキャンバスに描画して処理実行
+        const mctx = memorycanv.getContext("2d");
+        mctx.drawImage(video,0,0);
 
-    //姿勢解析
-    const nowdata = poseLandmarker.detect(memorycanv);
-    //情報記録
-    result[video.currentTime] = nowdata;
-    console.log(nowdata);
+        //姿勢解析
+        const nowdata = poseLandmarker.detect(memorycanv);
+        //情報記録
+        result[video.currentTime] = nowdata;
 
-    //転写処理
-    const ctx = $("canv").getContext("2d");
-    ctx.drawImage(memorycanv,0,0,memorycanv.width * mult,memorycanv.height * mult);
-    console.log(video.currentTime);
-    requestAnimationFrame(record);
+        //転写処理
+        const ctx = $("canv").getContext("2d");
+        ctx.drawImage(memorycanv,0,0,memorycanv.width * mult,memorycanv.height * mult);
+        requestAnimationFrame(record);
+    }
+    else if(!outputed){
+        console.log(result);
+
+        outputed = true;
+    }
 }
 
 function $(f){
