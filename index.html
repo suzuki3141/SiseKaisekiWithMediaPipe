@@ -3,12 +3,64 @@
     <head>
         <meta charset="utf-8">
         <title>未定</title>
+        <style>
+            #resultbox{
+                width: 100%;
+                resize: none;
+            }
+            .mini{
+                font-size:x-small;
+            }
+        </style>
     </head>
     <body>
         <p>動画ファイル</p>
         <input id="getvideo" type="file" />
         <button type="button" id="run1">読み込んで処理実行</button><br>
+        <select id="framefixedcheck">
+            <option value="false" selected>記録間隔を委ね、動画を表示する</option>
+            <option value="true">記録間隔を強制し、動画を表示しない</option>
+        </select>
+        <div id="extra"><label>動画表示方法</label><select id='movietype'><option value='1'>動画のみ表示</option><option value='2'>動画と骨格を表示</option><option value='3'>骨格のみ表示</option></select></div>
+        <br>
         <canvas id="canv"></canvas>
+        <div id="after"></div>
+        <p class="mini">このシステムはGoogleMediaPipeのFilesetResolver、PoseLandmarker、DrawingUtilsの3つを利用しています。</p>
+        <p class="mini">IDと体の部位の対応表<br>
+0:nose<br>
+1:left_eye_inner<br>
+2:left_eye<br>
+3:left_eye_outer<br>
+4:right_eye_inner<br>
+5:right_eye<br>
+6:right_eye_outer<br>
+7:left_ear<br>     
+8:right_ear<br>    
+9:mouth_left<br>  
+10:mouth_right<br>
+11:left_shoulder<br>
+12:right_shoulder<br>
+13:left_elbow<br>  
+14:right_elbow<br>
+15:left_wrist<br>
+16:right_wrist<br>
+17:left_pinky<br>
+18:right_pinky<br>
+19:left_index<br>
+20:right_index<br>
+21:left_thumb<br>
+22:right_thumb<br>
+23:left_hip<br>
+24:right_hip<br>
+25:left_knee<br>
+26:right_knee<br>
+27:left_ankle<br>
+28:right_ankle<br>
+29:left_heel<br>
+30:right_heel<br>
+31:left_foot_index<br>
+32:right_foot_index<br>
+</p>
 
         <script src="main.js" crossorigin="anonymous" type="module"></script>
     </body>
