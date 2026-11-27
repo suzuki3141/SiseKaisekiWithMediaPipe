@@ -38,7 +38,7 @@ async function kaiseki(){
             numPoses: 1,
         });
         //再生
-        video.CurrentTime = 0;
+        video.currentTime = 0;
         await video.play();
         requestAnimationFrame(record);
     }
@@ -48,13 +48,13 @@ async function kaiseki(){
 }
 
 function record(){
-    video.play();
+    if(video.paused == true)video.play();
     //メモリーキャンバスに描画して処理実行
     const mctx = memorycanv.getContext("2d");
     mctx.drawImage(video,0,0);
 
     //姿勢解析
-    const nowdata = poseLandmarker.detect(mctx);
+    const nowdata = poseLandmarker.detect(memorycanv);
     //情報記録
     result[video.currentTime] = nowdata;
     console.log(nowdata);
