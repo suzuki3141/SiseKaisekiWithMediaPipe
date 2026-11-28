@@ -1,2 +1,2 @@
-Google AI EdgeのMedia PipeをAPI経由で使用します。
-詳細は作成中。
+人が一人映っている動画を姿勢解析します。
+Google AI EdgeのMediaPipeのFilesetResolver、PoseLandmarker、DrawingUtilsを利用しています。
