@@ -66,15 +66,18 @@ function record(){
         const nowdata = poseLandmarker.detect(memorycanv);
         //情報記録
         const memo = nowdata.worldLandmarks[0];
+        const LM =  nowdata.landmarks[0];
         const now = video.currentTime;
-        if(memo != undefined){
+        if(memo != undefined && LM != undefined){
             result[now] = [];
             for(let i = 0;i < 33;i++){
                 result[now].push(new Object({
                     ID: i,
-                    x: memo[i].x,
-                    y: memo[i].y,
-                    z: memo[i].z
+                    WorldX: memo[i].x,
+                    WorldY: memo[i].y,
+                    WorldZ: memo[i].z,
+                    VideoX: LM[i].x * video.videoWidth,
+                    VideoY: LM[i].y * video.videoHeight,
                 }));
             };
         }
@@ -124,8 +127,7 @@ function record(){
         $("canv").hidden = true;
         memorycanv = null;
         const gotdata = JSON.stringify(result);
-        console.log(gotdata);
-        $("after").innerHTML = '<p>再生終了</p><p>"時間":[{ID:"体の部位を示すID", x:~,y:~,z:~ ←腰を原点としたとき何mのところに位置するか } ×33部位]</p><p>取得した情報(JSON)は↓の通り</p><textarea id="resultbox" readonly="true"/>';
+        $("after").innerHTML = '<p>再生終了</p><p>"時間":[{ID:"体の部位を示すID", WorldX:~,WorldY:~,WorldZ:~ ←腰を原点としたとき何mのところに位置するか, VideoX:~,VideoY:~ ←動画上のどこに位置するか(左上が原点)} ×33部位]</p><p>取得した情報(JSON)は↓の通り</p><textarea id="resultbox" readonly="true"/>';
         const rb = $("resultbox");
         rb.style.height = String(window.innerHeight - rb.getBoundingClientRect().y - 15) + "px";
         rb.value = gotdata;
