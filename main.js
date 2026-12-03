@@ -90,12 +90,12 @@ function record(){
                 let DU = new DrawingUtils(mctx);
                 DU.drawConnectors(nowdata.landmarks[0],PoseLandmarker.POSE_CONNECTIONS,{
                     color:"#00FF00",
-                    lineWidth:4
+                    lineWidth:2
                 });
                 DU.drawLandmarks(nowdata.landmarks[0], {
                     color: "#FF0000",
-                    lineWidth: 2,
-                    radius: 5
+                    lineWidth: 3,
+                    radius: 4
                 });
             }
 
