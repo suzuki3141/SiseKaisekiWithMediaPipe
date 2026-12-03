@@ -26,7 +26,7 @@ function GetDecodedVideo(func){
     const Vurl = URL.createObjectURL(files);
     $("run1").setAttribute("disabled",true);
     video.src = Vurl;
-    video.addEventListener("loadedmetadata",func);
+    video.addEventListener("loadeddata",func);
 }
 
 async function kaiseki(){
